@@ -38,6 +38,8 @@ export default (gdkmonitor: Gdk.Monitor) => {
           {/**  
           <PomodoroWidget cssClasses={['barblock']} />
           **/}
+
+          <BuildBusWidget cssClasses={['barblock']} />
         </box>
 
         {/** center **/}
@@ -52,7 +54,6 @@ export default (gdkmonitor: Gdk.Monitor) => {
 
         {/** right **/}
         <box $type="end">
-          <BuildBusWidget cssClasses={['barblock']} />
           <MPRISWidget cssClasses={['barblock']} />
           <SysStats cssClasses={['barblock']} />
           <box cssClasses={['barblock']}>
