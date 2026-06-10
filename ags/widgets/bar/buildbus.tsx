@@ -2,15 +2,26 @@ import { Gtk } from 'ags/gtk4'
 import { getBuildBusService, BuildBusFailure, BuildBusInvocation, BuildBusState } from 'services/buildbus'
 import { MaterialIcon } from 'widgets/materialicon'
 import { WidgetProps } from 'widgets'
-import { distinctUntilChanged, map } from 'rxjs'
 import { bindAs } from 'rxbinding'
+import { distinctUntilChanged, map, shareReplay } from 'rxjs'
 
 const buildbus = getBuildBusService()
 const liveState$ = buildbus.state$
-const compactStatus$ = liveState$.pipe(map(statusText), distinctUntilChanged())
-const icon$ = liveState$.pipe(map(iconFor), distinctUntilChanged())
-const tooltip$ = liveState$.pipe(map(tooltipFor), distinctUntilChanged())
-const classes$ = liveState$.pipe(map(state => classesFor(state)), distinctUntilChanged((a, b) => a.join(' ') === b.join(' ')))
+
+type BuildBusView = {
+  classes: string[]
+  tooltip: string
+  icon: string
+  label: string
+}
+
+function sameView(left: BuildBusView, right: BuildBusView) {
+  return left.tooltip === right.tooltip
+    && left.icon === right.icon
+    && left.label === right.label
+    && left.classes.length === right.classes.length
+    && left.classes.every((cssClass, index) => cssClass === right.classes[index])
+}
 
 function statusText(state: BuildBusState): string {
   const invocation = state.latest
@@ -212,18 +223,32 @@ function classesFor(state: BuildBusState): string[] {
   return classes.concat(['running'])
 }
 
-export const BuildBusWidget = (props: WidgetProps) => (
-  <box
-    cssClasses={bindAs(classes$, classes => (props.cssClasses ?? []).concat(classes), (props.cssClasses ?? []).concat(['buildbus-widget', 'idle']))}
-    tooltipText={bindAs(tooltip$, tooltip => tooltip, 'buildbus')}
-  >
-    <MaterialIcon
-      icon={bindAs(icon$, icon => icon, 'construction')}
-      tinted={false}
-    />
-    <label
-      cssClasses={['buildbus-status']}
-      label={bindAs(compactStatus$, status => status, 'idle')}
-    />
-  </box>
-) as Gtk.Widget
+export const BuildBusWidget = (props: WidgetProps) => {
+  const initialClasses = (props.cssClasses ?? []).concat(['buildbus-widget', 'idle'])
+  const view$ = liveState$.pipe(
+    map(state => ({
+      classes: (props.cssClasses ?? []).concat(classesFor(state)),
+      tooltip: tooltipFor(state),
+      icon: iconFor(state),
+      label: statusText(state),
+    })),
+    distinctUntilChanged(sameView),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  )
+
+  return (
+    <box
+      cssClasses={bindAs(view$, view => view.classes, initialClasses)}
+      tooltipText={bindAs(view$, view => view.tooltip, 'buildbus')}
+    >
+      <MaterialIcon
+        icon={bindAs(view$, view => view.icon, 'construction')}
+        tinted={false}
+      />
+      <label
+        cssClasses={['buildbus-status']}
+        label={bindAs(view$, view => view.label, 'idle')}
+      />
+    </box>
+  ) as Gtk.Widget
+}
