@@ -5,7 +5,6 @@ environment {
 spawn-at-startup "uwsm" "finalize"
 spawn-sh-at-startup "runapp -i session-graphical.slice -- hypridle"
 spawn-sh-at-startup "runapp -- $HOME/.cargo/bin/supprssor"
-spawn-sh-at-startup "runapp -- ags run"
 spawn-sh-at-startup "runapp -- rsynapse-daemon"
 spawn-sh-at-startup "runapp -- remarked"
 spawn-sh-at-startup "runapp -i background-graphical.slice -- udiskie"
@@ -13,7 +12,6 @@ spawn-sh-at-startup "runapp -i background-graphical.slice -- udiskie"
 // spawn-sh-at-startup "hypridle"
 
 // spawn-sh-at-startup "$HOME/.cargo/bin/supprssor"
-// spawn-sh-at-startup "ags run"
 // spawn-sh-at-startup "$HOME/.nix-profile/bin/rsynapse-daemon"
 // spawn-sh-at-startup "remarked"
 // spawn-sh-at-startup "udiskie"
@@ -37,7 +35,7 @@ input {
     }
 
     warp-mouse-to-focus
-    focus-follows-mouse max-scroll-amount="100%"
+    focus-follows-mouse max-scroll-amount="50%"
 }
 
 include "theme.kdl"
@@ -91,6 +89,10 @@ overview {
 
 output "Dell Inc. DELL U2720Q 5GMS6H3" {
     transform "90"
+}
+
+output "Dell Inc. DELL U2725QE 98XK634" {
+    scale 1.35
 }
 
 output "Lenovo Group Limited L32p-30 U512DA0P"{
@@ -200,7 +202,7 @@ binds {
     Ctrl+Shift+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "runapp -o hyprlock"; }
     Ctrl+Shift+U hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "~/.config/scripts/suspend.sh"; }
 
-    Ctrl+Shift+R { spawn-sh "systemctl --user restart 'app-niri-ags*.service'"; }
+    Ctrl+Shift+R { spawn-sh "systemctl --user restart rsynapse-shell.service"; }
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
