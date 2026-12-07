@@ -1,0 +1,21 @@
+# Secrets and credentials
+auth.json
+models.json
+mcp.json
+
+# Private/local state
+sessions/
+trust.json
+memory/
+npm/
+pi-web-access/
+web-search-cache/
+models-store.json
+
+# Extension source code (reinstall from npm/git via settings.json)
+extensions/
+
+# Misc
+.DS_Store
+*.log
+node_modules/
