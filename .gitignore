@@ -5,6 +5,9 @@
 !home-manager/**
 !rsynapse/**
 
+!pi/settings.json
+!pi/.gitignore
+
 !ghostty/**
 ghostty/frost/current
 

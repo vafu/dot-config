@@ -1,0 +1,25 @@
+{
+  "lastChangelogVersion": "1.8.0",
+  "tuiMode": "regular",
+  "packages": [
+    "npm:pi-openrouter-presets",
+    "npm:cc-safety-net",
+    "npm:pi-web-access",
+    "npm:pi-context-view",
+    "npm:pi-lens",
+    "npm:@tintinweb/pi-tasks",
+    "npm:@narumitw/pi-plan-mode",
+    "npm:pi-memory",
+    "npm:@tintinweb/pi-subagents",
+    "npm:pi-vim"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
+    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.64.0",
+    "{\"source\":\"npm:pi-memory\",\"scope\":\"user\"}": "0.4.2",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
+  }
+}
