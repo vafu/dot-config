@@ -20,10 +20,8 @@
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
 font-family = "0xProto Nerd Font"
-# font-family = "FiraCode Nerd Font"
-# font-family = "Cousine Nerd Font"
 font-size = 9
-adjust-cell-height = 8
+adjust-cell-height = 3
 
 
 window-padding-x = 4

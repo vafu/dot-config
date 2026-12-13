@@ -21,6 +21,9 @@ autostart = [
     "runapp -i background-graphical.slice -- udiskie",
     "runapp -- ghostty --gtk-single-instance=true --quit-after-last-window-closed=false --initial-window=false",
 ]
+xwayland = true
+xwayland_xsettings = true
+xwayland_native_resolution = false
 
 [events]
 lid_close = "umbriel msg output-disable eDP-1"
@@ -46,6 +49,9 @@ scale = 1.35
 mode = "1920x1200@60.026"
 scale = 1.25
 
+[output."Samsung Display Corp. 0x4191 Unknown"]
+scale = 1.7
+
 [input.keyboard]
 layout = "us,ua"
 options = "grp:win_space_toggle,caps:ctrl_modifier,grp_led:num"
@@ -56,7 +62,7 @@ click_method = "clickfinger"
 tap = false
 
 [input.focus]
-follows_mouse = true
+follows_mouse = "sloppy" 
 follows_mouse_max_scroll = 0.5
 
 [input.cursor]
@@ -75,10 +81,10 @@ center_focused = "never"
 center_underfull_strip = false
 
 [layout.struts]
-bottom = -4
-top = -6
+bottom = -8
+top = -8
 left = -4
-right = 0
+right = -4
 
 [workspaces]
 empty_above = false
