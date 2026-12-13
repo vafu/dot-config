@@ -65,9 +65,12 @@ gio_dconf_env() {
     [[ -d "$d" ]] && pre="${pre:+$pre:}${d%/}"
   done
   [[ -n "$pre" ]] && export XDG_DATA_DIRS="$pre:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-  mod="$(ls -td /nix/store/*-dconf-*-lib/lib/gio/modules 2>/dev/null | head -n 1)"
+  # `|| true`: callers run under `set -euo pipefail`, and on a non-Nix host the
+  # glob misses, so `ls` exits 2 and pipefail would kill the whole surface.
+  mod="$(ls -td /nix/store/*-dconf-*-lib/lib/gio/modules 2>/dev/null | head -n 1 || true)"
   [[ -n "$mod" ]] && export GIO_EXTRA_MODULES="$mod${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
   unset d pre mod
+  return 0
 }
 # pal_export <file> <mode> [prefix]: export every key in [mode] as UPPER
 # (c0 -> C0, border_active -> BORDER_ACTIVE), optionally PREFIXED
