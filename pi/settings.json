@@ -1,5 +1,6 @@
 {
   "lastChangelogVersion": "1.8.0",
+  "hideThinkingBlock": true,
   "tuiMode": "regular",
   "packages": [
     "npm:pi-openrouter-presets",
@@ -21,5 +22,7 @@
     "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.64.0",
     "{\"source\":\"npm:pi-memory\",\"scope\":\"user\"}": "0.4.2",
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
-  }
+  },
+  "defaultProvider": "openrouter-presets",
+  "defaultModel": "@preset/particle-ds"
 }

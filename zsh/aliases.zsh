@@ -90,3 +90,8 @@ function find_and_move() {
   # clean up empty dirs
   find "$source_dir" -type d -empty -delete
 }
+
+# pi: --offline skips the per-package `npm view` update checks (and the pi.dev
+# version check + model catalog refresh), which cost up to 10s each on a cold
+# registry/DNS and dominate cold startup. Use `command pi` for an online run.
+alias pi='pi --offline'
