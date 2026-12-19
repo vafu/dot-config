@@ -7,6 +7,9 @@
 
 !pi/settings.json
 !pi/.gitignore
+!pi/mcp.base.json
+!pi/bootstrap.sh
+pi-*/
 
 !ghostty/**
 ghostty/frost/current
